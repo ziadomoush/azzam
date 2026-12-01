@@ -1,0 +1,291 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Azzam | Workflow Pipeline</title>
+<style>
+:root{--navy:#143f59;--cyan:#008fae;--cyan2:#00a2c4;--ink:#233642;--muted:#6b7d87;--line:#c8dce3;--paper:#f4f8fa;--pale:#e8f4f7;--white:#fff;--red:#a9363e;--amber:#a66a12;--green:#26705a;--blue:#2b63a8;--purple:#6f42a6}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,"Helvetica Neue",sans-serif;line-height:1.42}.top{position:sticky;top:0;z-index:20;background:rgba(20,63,89,.98);color:#fff;padding:10px 2.4vw;display:flex;align-items:center;justify-content:space-between;gap:14px;box-shadow:0 3px 16px rgba(20,63,89,.18)}.brand{display:flex;align-items:center;gap:12px}.brand img{width:115px;background:white;border-radius:7px;padding:4px 7px}.brand b{display:block}.brand small{color:#c6d8df}.actions{display:flex;gap:7px;flex-wrap:wrap}button,.btn{border:0;border-radius:8px;padding:9px 13px;font:inherit;font-weight:700;cursor:pointer}.primary{background:var(--cyan);color:white}.ghost{background:#1c536b;color:white}.light{background:#e8f4f7;color:var(--navy)}.danger{background:#fff0f0;color:var(--red)}.shell{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:calc(100vh - 64px)}aside{background:#fff;border-right:1px solid var(--line);padding:18px 12px;position:sticky;top:64px;height:calc(100vh - 64px);overflow:auto}.nav{display:grid;gap:5px}.nav button{text-align:left;background:transparent;color:var(--ink);padding:10px}.nav button.active{background:var(--pale);color:var(--navy);border-left:4px solid var(--cyan)}.aside-note{font-size:.75rem;color:var(--muted);border-top:1px solid var(--line);margin-top:18px;padding:14px 8px}main{padding:22px 2.4vw 55px;min-width:0}.page{display:none}.page.active{display:block}.hero{background:linear-gradient(120deg,var(--navy),#1c536b);color:#fff;border-radius:16px;padding:22px 24px;margin-bottom:18px}.hero h1{margin:0 0 5px;font-size:1.55rem}.hero p{margin:4px 0;color:#d6e6eb}.notice{background:#eef7f9;border-left:5px solid var(--cyan2);padding:12px 15px;border-radius:8px;margin:12px 0}.warn{background:#fff7df;border-left-color:#d69a20}.grid{display:grid;gap:12px}.metrics{grid-template-columns:repeat(6,1fr)}.metric,.panel{background:#fff;border:1px solid var(--line);border-radius:13px;padding:14px}.metric span{display:block;color:var(--muted);font-size:.77rem}.metric strong{font-size:1.45rem}.panel h2,.panel h3{margin:0 0 10px;color:var(--navy)}.two{grid-template-columns:1fr 1fr}.toolbar{display:grid;grid-template-columns:minmax(220px,1fr) repeat(4,minmax(130px,180px));gap:9px;margin:13px 0}.toolbar input,.toolbar select,.field input,.field select,.field textarea,td input,td select,td textarea{width:100%;border:1px solid #b9cbd4;border-radius:7px;padding:8px;font:inherit;background:white}.req{background:#fff;border:1px solid var(--line);border-radius:12px;margin:10px 0;overflow:hidden}.req-head{background:var(--pale);padding:11px 14px;display:grid;grid-template-columns:90px 1fr auto;gap:10px;align-items:start}.req-head h3{margin:0;font-size:.96rem}.req-body{padding:12px 14px}.meta{display:grid;grid-template-columns:1fr 1.2fr;gap:8px}.box{background:#f7fafb;padding:8px 10px;font-size:.84rem;border-left:3px solid #8caab6}.box.accept{border-left-color:var(--cyan)}.chips{display:flex;flex-wrap:wrap;gap:5px}.chip{font-size:.69rem;font-weight:700;border-radius:14px;padding:3px 8px;background:#e5f1f5;color:#234b5e}.chip.ISO{background:#e8eefb;color:#294f89}.chip.CAP{background:#efe9fa;color:#613b8d}.chip.Jordan{background:#f8eddc;color:#82530d}.chip.POL{background:#e7f4ee;color:#23654f}.chip.Omnivara{background:#e8f4f7;color:#08728a}.assessment{display:grid;grid-template-columns:150px 130px 1fr 1fr 150px 135px;gap:8px;margin-top:10px}.sources{margin-top:9px;border-top:1px solid var(--line);padding-top:8px}.sources table{font-size:.74rem}.tag{font-size:.68rem;font-weight:800;padding:3px 8px;border-radius:20px;background:#e8eef5}.tag.Critical{background:#fde9e7;color:#9c2222}.tag.High{background:#fff0d8;color:#87520a}.tag.Medium{background:#eaf1f8;color:#31597a}.table-wrap{overflow:auto;background:#fff;border:1px solid var(--line);border-radius:12px}table{width:100%;border-collapse:collapse;font-size:.79rem}th,td{border-bottom:1px solid var(--line);padding:7px;vertical-align:top;text-align:left}th{background:var(--navy);color:white;position:sticky;top:0;z-index:2}.row-actions{display:flex;gap:5px;flex-wrap:wrap}.row-actions button{padding:5px 7px;font-size:.7rem}.status-C{color:var(--green);font-weight:800}.status-PC{color:var(--amber);font-weight:800}.status-NC,.status-B{color:var(--red);font-weight:800}.pager{display:flex;justify-content:space-between;align-items:center;margin:10px 0}.source-card{border:1px solid var(--line);border-radius:10px;padding:10px;background:#fff}.bar{height:9px;background:#dce8ec;border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--cyan)}.form-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:50;display:none;align-items:center;justify-content:center;padding:20px}.modal.open{display:flex}.dialog{background:white;border-radius:14px;max-width:1000px;width:100%;max-height:90vh;overflow:auto;padding:20px}.dialog-head{display:flex;justify-content:space-between;gap:10px}.dialog h2{margin:0;color:var(--navy)}.small{font-size:.78rem;color:var(--muted)}.empty{padding:28px;text-align:center;color:var(--muted)}.print-only{display:none}
+@media(max-width:1150px){.metrics{grid-template-columns:repeat(3,1fr)}.toolbar{grid-template-columns:1fr 1fr}.assessment{grid-template-columns:1fr 1fr}.form-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.shell{display:block}aside{position:static;height:auto}.nav{grid-template-columns:1fr 1fr}.top{position:static}.metrics,.two,.meta,.toolbar,.assessment,.form-grid{grid-template-columns:1fr}.req-head{grid-template-columns:1fr}.brand img{width:90px}}
+@media print{.top,aside,.no-print{display:none!important}.shell{display:block}main{padding:0}.page{display:none!important}.page.active{display:block!important}.panel,.table-wrap,.req{break-inside:avoid}.print-only{display:block}body{background:white;font-size:10px}th{position:static}.hero{color:#000;background:#fff;border:1px solid #aaa}}
+
+[hidden]{display:none!important}
+#chooser{max-width:1050px;margin:40px auto;padding:0 22px}
+#chooser .hero{padding:28px}
+#projectList{grid-template-columns:repeat(auto-fit,minmax(245px,1fr));margin-top:18px}
+.project-card small{color:var(--muted)}
+.project-card h2{margin:8px 0}
+.setup-actions,.setup-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.setup-row{border-top:1px solid var(--line);padding:7px 0;justify-content:space-between}
+.setup-form{display:grid;gap:10px;max-width:730px}
+.setup-form .field span{display:block;font-weight:700;margin-bottom:4px}
+.form-error{color:var(--red);margin:0}
+.pdf-review{max-height:45vh;overflow:auto}.pdf-review label{display:grid;grid-template-columns:auto 1fr}
+@media print{.modal,.setup-actions,#chooser{display:none!important}.print-context{display:block!important}}
+</style><style>@font-face{font-family:Cairo;src:url('assets/cairo.ttf') format('truetype');font-display:swap;font-weight:200 1000}:root{--navy:#4b4d52;--cyan:#8f2029;--cyan2:#a33a42;--ink:#28292d;--muted:#6f7075;--line:#e3dddd;--paper:#f7f5f5;--pale:#f6e8e9;--white:#fff;--red:#8f2029;--amber:#956513;--green:#28724f;--blue:#3a628f;--purple:#70527e}body{font-family:Cairo,Arial,sans-serif;background:var(--paper);color:var(--ink)}.top{background:linear-gradient(110deg,#7a1c24,#4b4d52);box-shadow:0 4px 18px rgba(49,29,30,.16)}.azzam-mark{width:112px;height:42px;object-fit:contain;background:#fff;border-radius:7px;padding:3px 7px}.top .brand{gap:14px}.top .brand small{color:#f1dfe1}.primary{background:#8f2029}.ghost{background:#5b5c61}.light{background:#f6e8e9;color:#6a161d}.nav button.active{background:#f6e8e9;color:#6a161d;border-left:4px solid #8f2029}.hero{background:linear-gradient(120deg,#6a161d,#4b4d52)}.notice{background:#fff6f6;border-left:5px solid #8f2029}.notice.warn{background:#fff8e8;border-left-color:#c28c29}.panel,.metric,.req,.source-card,.dialog,.table-wrap{box-shadow:0 4px 16px rgba(49,29,30,.045)}.panel h2,.panel h3,.dialog h2{color:#6a161d}.req-head{background:#f7eeee}.box.accept{border-left-color:#8f2029}.chip{background:#f6e8e9;color:#6a161d}.bar i{background:#8f2029}th{background:#4b4d52}@media(max-width:760px){.azzam-mark{width:88px;height:36px}}</style></head><body>
+<header class="top"><div class="brand"><img class="azzam-mark" src="assets/logo.png" alt="Azzam"><div><b>Azzam Workflow Pipeline</b><small id="activeProject">Azzam | Health Systems Consulting</small></div></div><div id="projectActions" class="actions" hidden><button class="ghost" onclick="showProjects()">← All projects</button><button class="ghost" onclick="exportJSON()">Export project JSON</button><button class="primary" onclick="window.print()">Print / PDF</button></div></header>
+<section id="chooser"><div class="hero"><h1>Select a project</h1><p>Open an existing project or create a workspace for a new client.</p></div><div class="actions"><button class="primary" onclick="projectForm()">+ Add project</button><button class="light" onclick="document.getElementById('importFile').click()">Import project JSON</button></div><div id="projectList" class="grid"></div><p class="small">Projects are saved in this browser. Export JSON to transfer or back up a project.</p><input id="importFile" type="file" accept=".json,application/json" hidden></section>
+<div class="shell" hidden><aside><nav class="nav" id="nav"></nav><div class="aside-note" id="referenceList"></div></aside><main><p class="print-only print-context" id="printProject"></p><section id="setup" class="page"></section>
+<section id="dashboard" class="page active"></section>
+<section id="checklist" class="page"></section>
+<section id="gaps" class="page"></section>
+<section id="compliance" class="page"></section>
+<section id="risks" class="page"></section>
+<section id="fmea" class="page"></section>
+<section id="capa" class="page"></section>
+<section id="reports" class="page"></section>
+</main></div><div class="modal" id="modal"><div class="dialog"><div class="dialog-head"><h2 id="modalTitle">Record</h2><button class="danger" onclick="closeModal()">Close</button></div><div id="modalBody"></div></div></div>
+<script>
+const STATUS={NA:'Not Assessed',C:'Compliant',PC:'Partially Compliant',NC:'Noncompliant',B:'Blocked',X:'Not Applicable'};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function A(id){return state.assess[id]||(state.assess[id]={status:'NA',applicability:'Applicable',owner:'',evidence:'',finding:'',action:'',due:'',reviewer:'',reviewDate:''})}
+function uid(prefix){return prefix+'-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,6)}
+function log(action,ref){state.log.unshift({at:new Date().toISOString(),action,ref});state.log=state.log.slice(0,500)}
+function setA(id,k,v){A(id)[k]=v;log('Assessment updated: '+k,id);saveState()}
+function phaseReqs(p){return REQS.filter(r=>r.phase==p)}
+function pct(list){const app=list.filter(r=>A(r.id).status!='X'),done=app.filter(r=>A(r.id).status=='C');return app.length?Math.round(done.length/app.length*100):0}
+function gaps(){return REQS.filter(r=>['PC','NC','B'].includes(A(r.id).status))}
+function criticalOpen(){return REQS.filter(r=>r.priority==='Critical'&&!['C','X'].includes(A(r.id).status))}
+function sourceNames(r){return [...new Set(r.sources.map(s=>s.source))]}
+const navs=[['dashboard','Dashboard'],['setup','Project Setup'],['checklist','Master Checklist'],['gaps','Gap Analysis'],['compliance','Compliance Matrix'],['risks','Risk Register'],['fmea','FMEA'],['capa','CAPA Register'],['reports','Reports & Data']];
+function showPage(id){ui.page=id;document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('active',x.dataset.id===id));renderAll()}
+function renderNav(){document.getElementById('nav').innerHTML=navs.map(([id,n])=>`<button data-id="${id}" onclick="showPage('${id}')">${n}</button>`).join('')}
+function hero(title,sub){return `<div class="hero"><h1>${title}</h1><p>${sub}</p></div>`}
+function renderDashboard(){const c=REQS.filter(r=>A(r.id).status==='C').length,g=gaps().length,co=criticalOpen().length;
+ let phaseCards=Object.entries(PHASES).map(([p,n])=>{let rr=phaseReqs(+p),v=pct(rr),open=rr.filter(r=>r.priority==='Critical'&&!['C','X'].includes(A(r.id).status)).length;return `<div class="panel"><h3>Phase ${p}</h3><div>${esc(n)}</div><div class="bar"><i style="width:${v}%"></i></div><p><b>${v}%</b> compliant · ${open} critical open</p><button class="light" onclick="goPhase(${p})">Open phase</button></div>`}).join('');
+ document.getElementById('dashboard').innerHTML=hero('Integrated Readiness Dashboard','Track phase progress, compliance gaps and open corrective actions.')+`<div class="grid metrics"><div class="metric"><span>Total requirements</span><strong>${REQS.length}</strong></div><div class="metric"><span>Compliant</span><strong>${c}</strong></div><div class="metric"><span>Overall compliance</span><strong>${pct(REQS)}%</strong></div><div class="metric"><span>Open gaps</span><strong>${g}</strong></div><div class="metric"><span>Critical open</span><strong style="color:var(--red)">${co}</strong></div><div class="metric"><span>Open CAPA</span><strong>${state.capas.filter(x=>x.status!=='Closed').length}</strong></div></div><h2>Phase progression</h2><div class="grid two">${phaseCards}</div>`}
+function goPhase(p){ui.reqPhase=String(p);ui.reqPage=1;showPage('checklist')}
+function filterReqs(){let q=ui.reqQ.toLowerCase(),p=ui.reqPhase,s=ui.reqSource,st=ui.reqStatus,pr=ui.reqPriority;return REQS.filter(r=>(!q||(r.id+' '+r.section+' '+r.item+' '+r.criteria).toLowerCase().includes(q))&&(!p||r.phase==p)&&(!s||sourceNames(r).includes(s))&&(!st||A(r.id).status===st)&&(!pr||r.priority===pr))}
+function reqCard(r){let a=A(r.id);return `<article class="req"><div class="req-head"><div><b>${r.id}</b><br><span class="tag ${esc(r.priority)}">${esc(r.priority)}</span></div><h3>${esc(r.item)}${!r.sources.length||r.sources.some(s=>s.verification!=='Verified')?' <span class="tag High">Pending verification</span>':''}</h3><div class="chips">${sourceNames(r).map(x=>`<span class="chip ">${esc(x)}</span>`).join('')}</div></div><div class="req-body"><div class="small">Phase ${Number(r.phase)}: ${esc(r.phaseName)} · ${esc(r.section)}</div><div class="meta"><div class="box"><b>Required evidence</b><br>${esc(r.evidenceExpected)}</div><div class="box accept"><b>Acceptance criteria</b><br>${esc(r.criteria)}</div></div><div class="assessment"><select onchange="setA('${r.id}','status',this.value)">${Object.entries(STATUS).map(([v,n])=>`<option value="${v}" ${a.status===v?'selected':''}>${n}</option>`).join('')}</select><select onchange="setA('${r.id}','applicability',this.value)">${['Applicable','Not Applicable','Pending'].map(x=>`<option ${a.applicability===x?'selected':''}>${esc(x)}</option>`).join('')}</select><textarea placeholder="Evidence / reference" onchange="setA('${r.id}','evidence',this.value)">${esc(a.evidence)}</textarea><textarea placeholder="Finding / gap" onchange="setA('${r.id}','finding',this.value)">${esc(a.finding)}</textarea><textarea placeholder="Required action" onchange="setA('${r.id}','action',this.value)">${esc(a.action)}</textarea><input placeholder="Owner" value="${esc(a.owner)}" onchange="setA('${r.id}','owner',this.value)"><input type="date" value="${esc(a.due)}" onchange="setA('${r.id}','due',this.value)"></div><div class="row-actions no-print"><button class="light" onclick="requirementForm(${REQS.indexOf(r)})">Edit requirement</button><button class="light" onclick="newRisk('${r.id}')">Add risk</button><button class="light" onclick="newFMEA('${r.id}')">Add FMEA</button><button class="light" onclick="newCAPA('${r.id}')">Add CAPA</button></div><div class="sources"><details><summary><b>Standards traceability (${r.sources.length})</b></summary><table><thead><tr><th>Source</th><th>Edition</th><th>Reference</th><th>Mapping</th><th>Verification</th></tr></thead><tbody>${r.sources.map(s=>`<tr><td>${esc(s.source)}</td><td>${esc(s.edition)}</td><td>${esc(s.reference)}</td><td>${esc(s.mapping)}</td><td>${esc(s.verification)}</td></tr>`).join('')}</tbody></table></details></div></div></article>`}
+function pagination(total,page,key,fn){let pages=Math.max(1,Math.ceil(total/ui.pageSize));page=Math.min(page,pages);ui[key]=page;return `<div class="pager"><button class="light" ${page<=1?'disabled':''} onclick="ui.${key}--;${fn}()">Previous</button><span>Page ${page} of ${pages} · ${total} records</span><button class="light" ${page>=pages?'disabled':''} onclick="ui.${key}++;${fn}()">Next</button></div>`}
+function renderChecklist(){let page=document.getElementById('checklist'),list=filterReqs(),start=(ui.reqPage-1)*ui.pageSize;page.innerHTML=hero('Master Checklist','Assess implementation evidence and trace each requirement to the selected project standards.')+`<div class="toolbar no-print"><input id="searchReq" value="${esc(ui.reqQ)}" placeholder="Search ID, requirement or criterion" onchange="ui.reqQ=this.value;ui.reqPage=1;renderChecklist()"><select id="phaseFilter" onchange="ui.reqPhase=this.value;ui.reqPage=1;renderChecklist()"><option value="">All phases</option>${Object.entries(PHASES).map(([p,n])=>`<option value="${p}" ${ui.reqPhase==p?'selected':''}>Phase ${p} - ${esc(n)}</option>`).join('')}</select><select id="sourceFilter" onchange="ui.reqSource=this.value;ui.reqPage=1;renderChecklist()"><option value="">All sources</option>${sourceOptions().map(x=>`<option ${ui.reqSource===x?'selected':''}>${esc(x)}</option>`).join('')}</select><select id="statusFilter" onchange="ui.reqStatus=this.value;ui.reqPage=1;renderChecklist()"><option value="">All statuses</option>${Object.entries(STATUS).map(([v,n])=>`<option value="${v}" ${ui.reqStatus===v?'selected':''}>${n}</option>`).join('')}</select><select id="priorityFilter" onchange="ui.reqPriority=this.value;ui.reqPage=1;renderChecklist()"><option value="">All priorities</option>${['Critical','High','Medium','Low'].map(x=>`<option ${ui.reqPriority===x?'selected':''}>${esc(x)}</option>`).join('')}</select></div><div id="reqList">${list.slice(start,start+ui.pageSize).map(reqCard).join('')||'<div class="empty">No matching requirements.</div>'}</div>${pagination(list.length,ui.reqPage,'reqPage','renderChecklist')}`}
+function gapSeverity(r){let s=A(r.id).status;if(r.priority==='Critical'||s==='B')return'Critical';if(r.priority==='High'||s==='NC')return'High';return'Medium'}
+function renderGaps(){let list=gaps(),start=(ui.gapPage-1)*ui.pageSize;document.getElementById('gaps').innerHTML=hero('Gap Analysis','Derived from Partially Compliant, Noncompliant and Blocked checklist assessments.')+`<div class="notice"><b>Gap rule:</b> A missing document is not the only form of gap. Implementation, staff understanding, records and performance evidence must also be tested.</div><div class="table-wrap"><table><thead><tr><th>ID</th><th>Phase / requirement</th><th>Sources</th><th>Status</th><th>Finding</th><th>Action / owner</th><th>Priority</th><th>Generate</th></tr></thead><tbody>${list.slice(start,start+ui.pageSize).map(r=>{let a=A(r.id);return`<tr><td>${r.id}</td><td>${esc(r.item)}</td><td>${sourceNames(r).join(', ')}</td><td class="status-${a.status}">${STATUS[a.status]}</td><td>${esc(a.finding)||'Not documented'}</td><td>${esc(a.action)||'—'}<br>${esc(a.owner)||'Unassigned'}</td><td>${gapSeverity(r)}</td><td><div class="row-actions"><button class="light" onclick="newRisk('${r.id}')">Risk</button><button class="light" onclick="newFMEA('${r.id}')">FMEA</button><button class="light" onclick="newCAPA('${r.id}')">CAPA</button></div></td></tr>`}).join('')||'<tr><td colspan="8" class="empty">No assessed gaps.</td></tr>'}</tbody></table></div>${pagination(list.length,ui.gapPage,'gapPage','renderGaps')}`}
+function complianceRows(){let out=[];REQS.forEach(r=>r.sources.forEach(s=>out.push({r,s})));return out}
+function renderCompliance(){let all=complianceRows(),source=ui.compSource,q=ui.compQ.toLowerCase();let list=all.filter(x=>(!source||x.s.source===source)&&(!q||(x.r.id+' '+x.r.item+' '+x.s.reference).toLowerCase().includes(q))),start=(ui.compPage-1)*ui.pageSize;document.getElementById('compliance').innerHTML=hero('Integrated Compliance Matrix','Requirement-to-process traceability across the project reference hierarchy.')+`<div class="notice warn">Confirm each mapping against the applicable edition and clause. Unconfirmed mappings are marked Pending verification.</div><div class="toolbar no-print"><input id="compSearch" value="${esc(ui.compQ)}" placeholder="Search requirement or reference" onchange="ui.compQ=this.value;ui.compPage=1;renderCompliance()"><select id="compSource" onchange="ui.compSource=this.value;ui.compPage=1;renderCompliance()"><option value="">All sources</option>${sourceOptions().map(x=>`<option ${source===x?'selected':''}>${esc(x)}</option>`).join('')}</select><span></span><span></span><button class="light" onclick="csvCompliance()">Export CSV</button></div><div class="table-wrap"><table><thead><tr><th>Requirement</th><th>Source</th><th>Edition</th><th>Reference</th><th>Mapping</th><th>Applicability</th><th>Owner</th><th>Evidence</th><th>Status</th><th>Finding</th><th>Action</th></tr></thead><tbody>${list.slice(start,start+ui.pageSize).map(({r,s})=>{let a=A(r.id);return`<tr><td>${r.id}<br>${esc(r.item)}</td><td>${esc(s.source)}</td><td>${esc(s.edition)}</td><td>${esc(s.reference)}</td><td>${esc(s.mapping)}<br><span class="small">${esc(s.verification)}</span></td><td>${esc(a.applicability)}</td><td>${esc(a.owner)}</td><td>${esc(a.evidence)}</td><td>${STATUS[a.status]}</td><td>${esc(a.finding)}</td><td>${esc(a.action)}</td></tr>`}).join('')}</tbody></table></div>${pagination(list.length,ui.compPage,'compPage','renderCompliance')}`}
+function findReq(id){return REQS.find(r=>r.id===id)}
+function newRisk(reqId=''){let r=findReq(reqId),a=reqId?A(reqId):{};editRisk({id:uid('RISK'),reqId,hazard:r?.item||'',cause:a.finding||'',effect:'',controls:a.evidence||'',likelihood:3,severity:r?.priority==='Critical'?5:4,action:a.action||'',owner:a.owner||'',due:a.due||'',resLikelihood:2,resSeverity:r?.priority==='Critical'?5:4,status:'Open'})}
+function editRisk(x){openRecord('Risk Register',x,['id','reqId','hazard','cause','effect','controls','likelihood','severity','action','owner','due','resLikelihood','resSeverity','status'],'risk')}
+function editRiskById(id){editRisk(state.risks.find(x=>x.id===id))}
+function newFMEA(reqId=''){let r=findReq(reqId),a=reqId?A(reqId):{};editFMEA({id:uid('FMEA'),reqId,step:r?.section||'',failure:r?.item||'',cause:a.finding||'',effect:'',prevention:a.evidence||'',detection:'',severity:r?.priority==='Critical'?5:4,occurrence:3,detectability:3,action:a.action||'',owner:a.owner||'',due:a.due||'',resSeverity:r?.priority==='Critical'?5:4,resOccurrence:2,resDetectability:2,status:'Open'})}
+function editFMEA(x){openRecord('Failure Mode and Effects Analysis',x,['id','reqId','step','failure','cause','effect','prevention','detection','severity','occurrence','detectability','action','owner','due','resSeverity','resOccurrence','resDetectability','status'],'fmea')}
+function editFMEAById(id){editFMEA(state.fmeas.find(x=>x.id===id))}
+function newCAPA(reqId=''){let r=findReq(reqId),a=reqId?A(reqId):{};editCAPA({id:uid('CAPA'),reqId,source:'Gap Analysis',problem:a.finding||r?.item||'',correction:'',containment:'',impact:'',rootCause:'',corrective:a.action||'',preventive:'',owner:a.owner||'',due:a.due||'',evidence:'',effectiveness:'',reviewDate:'',status:'Open',closure:''})}
+function editCAPA(x){openRecord('Corrective and Preventive Action',x,['id','reqId','source','problem','correction','containment','impact','rootCause','corrective','preventive','owner','due','evidence','effectiveness','reviewDate','status','closure'],'capa')}
+function editCAPAById(id){editCAPA(state.capas.find(x=>x.id===id))}
+const labels={reqId:'Linked requirement',resLikelihood:'Residual likelihood',resSeverity:'Residual severity',resOccurrence:'Residual occurrence',resDetectability:'Residual detectability',rootCause:'Root cause',reviewDate:'Effectiveness review date'};
+function openRecord(title,obj,fields,type){document.getElementById('modalTitle').textContent=title;document.getElementById('modalBody').innerHTML=`<form id="recordForm" class="form-grid">${fields.map(k=>{let val=obj[k]??'',num=['likelihood','severity','resLikelihood','resSeverity','occurrence','detectability','resOccurrence','resDetectability'].includes(k),date=['due','reviewDate'].includes(k),long=['hazard','cause','effect','controls','action','failure','prevention','detection','problem','correction','containment','impact','rootCause','corrective','preventive','evidence','effectiveness','closure'].includes(k);return`<label class="field" style="${long?'grid-column:span 2':''}"><span>${esc(labels[k]||k.replace(/([A-Z])/g,' $1'))}</span>${long?`<textarea name="${k}">${esc(val)}</textarea>`:`<input name="${k}" value="${esc(val)}" ${num?'type="number" min="1" max="5"':date?'type="date"':''} ${k==='id'?'readonly':''}>`}</label>`}).join('')}<div style="grid-column:1/-1"><button type="button" class="primary" onclick="saveRecord('${type}','${esc(obj.id)}')">Save record</button></div></form>`;document.getElementById('modal').classList.add('open')}
+function saveRecord(type,id){const form=document.getElementById('recordForm');if(!form.reportValidity())return;let d=Object.fromEntries(new FormData(form));if(d.reqId&&!findReq(d.reqId)){alert('Choose an existing requirement ID.');return;}['likelihood','severity','resLikelihood','resSeverity','occurrence','detectability','resOccurrence','resDetectability'].forEach(k=>{if(k in d)d[k]=+d[k]});let arr=type==='risk'?state.risks:type==='fmea'?state.fmeas:state.capas,i=arr.findIndex(x=>x.id===id);if(i>=0)arr[i]=d;else arr.push(d);log(type+' saved',d.id);closeModal();saveState()}
+function closeModal(){document.getElementById('modal').classList.remove('open')}
+function delRec(type,id){if(!confirm('Delete this record?'))return;let k=type==='risk'?'risks':type==='fmea'?'fmeas':'capas';state[k]=state[k].filter(x=>x.id!==id);saveState()}
+function riskClass(n){return n>=15?'Critical':n>=10?'High':n>=5?'Medium':'Low'}
+function renderRisks(){document.getElementById('risks').innerHTML=hero('Risk Register','Track hazards, controls, owners and residual risk for this project.')+`<p class="no-print"><button class="primary" onclick="newRisk()">Add risk</button> <button class="light" onclick="csvTable('risks')">Export CSV</button></p><div class="table-wrap"><table><thead><tr><th>ID / Link</th><th>Hazard</th><th>Cause</th><th>Effect</th><th>Current control</th><th>Initial risk</th><th>Action / owner</th><th>Residual risk</th><th>Status</th><th>Manage</th></tr></thead><tbody>${state.risks.map(x=>{let i=x.likelihood*x.severity,r=x.resLikelihood*x.resSeverity;return`<tr><td>${x.id}<br>${x.reqId||'—'}</td><td>${esc(x.hazard)}</td><td>${esc(x.cause)}</td><td>${esc(x.effect)}</td><td>${esc(x.controls)}</td><td>${i} - ${riskClass(i)}</td><td>${esc(x.action)}<br>${esc(x.owner)}</td><td>${r} - ${riskClass(r)}</td><td>${esc(x.status)}</td><td><button class="light" onclick="editRiskById('${x.id}')">Edit</button> <button class="danger" onclick="delRec('risk','${x.id}')">Delete</button></td></tr>`}).join('')||'<tr><td colspan="10" class="empty">No risks recorded.</td></tr>'}</tbody></table></div>`}
+function renderFMEA(){document.getElementById('fmea').innerHTML=hero('Failure Mode and Effects Analysis','Use for high-risk processes. RPN is a prioritization aid; catastrophic severity is never dismissed because occurrence is low.')+`<p class="no-print"><button class="primary" onclick="newFMEA()">Add FMEA</button> <button class="light" onclick="csvTable('fmeas')">Export CSV</button></p><div class="table-wrap"><table><thead><tr><th>ID / Link</th><th>Process step</th><th>Failure mode</th><th>Cause / effect</th><th>Controls</th><th>S/O/D</th><th>Initial RPN</th><th>Action / owner</th><th>Residual RPN</th><th>Manage</th></tr></thead><tbody>${state.fmeas.map(x=>{let i=x.severity*x.occurrence*x.detectability,r=x.resSeverity*x.resOccurrence*x.resDetectability;return`<tr><td>${x.id}<br>${x.reqId||'—'}</td><td>${esc(x.step)}</td><td>${esc(x.failure)}</td><td>${esc(x.cause)}<br>${esc(x.effect)}</td><td>${esc(x.prevention)}<br>${esc(x.detection)}</td><td>${esc(x.severity)}/${esc(x.occurrence)}/${esc(x.detectability)}</td><td>${i}</td><td>${esc(x.action)}<br>${esc(x.owner)}</td><td>${r}</td><td><button class="light" onclick="editFMEAById('${x.id}')">Edit</button> <button class="danger" onclick="delRec('fmea','${x.id}')">Delete</button></td></tr>`}).join('')||'<tr><td colspan="10" class="empty">No FMEA records.</td></tr>'}</tbody></table></div>`}
+function renderCAPA(){document.getElementById('capa').innerHTML=hero('CAPA Register','Control correction, containment, root cause, systemic action and effectiveness verification.')+`<p class="no-print"><button class="primary" onclick="newCAPA()">Add CAPA</button> <button class="light" onclick="csvTable('capas')">Export CSV</button></p><div class="table-wrap"><table><thead><tr><th>ID / Link</th><th>Source / problem</th><th>Correction / containment</th><th>Impact / root cause</th><th>Corrective / preventive action</th><th>Owner / due</th><th>Evidence / effectiveness</th><th>Status / closure</th><th>Manage</th></tr></thead><tbody>${state.capas.map(x=>`<tr><td>${x.id}<br>${x.reqId||'—'}</td><td>${esc(x.source)}<br>${esc(x.problem)}</td><td>${esc(x.correction)}<br>${esc(x.containment)}</td><td>${esc(x.impact)}<br>${esc(x.rootCause)}</td><td>${esc(x.corrective)}<br>${esc(x.preventive)}</td><td>${esc(x.owner)}<br>${esc(x.due)}</td><td>${esc(x.evidence)}<br>${esc(x.effectiveness)}</td><td>${esc(x.status)}<br>${esc(x.closure)}</td><td><button class="light" onclick="editCAPAById('${x.id}')">Edit</button> <button class="danger" onclick="delRec('capa','${x.id}')">Delete</button></td></tr>`).join('')||'<tr><td colspan="9" class="empty">No CAPA records.</td></tr>'}</tbody></table></div>`}
+function renderReports(){document.getElementById('reports').innerHTML=hero('Reports and Data Control','Generate management views, export controlled data and preserve an auditable project backup.')+`<div class="grid two"><div class="panel"><h3>Project metadata</h3><p>${esc(state.meta.name)} · ${esc(state.meta.client)}</p><button class="light no-print" onclick="projectForm(true)">Edit project details</button></div><div class="panel"><h3>Data exports</h3><p>Exports are snapshots. The JSON backup is required for restoring editable records.</p><p><button class="primary" onclick="exportJSON()">Full JSON backup</button></p><p><button class="light" onclick="csvAssessments()">Checklist & gaps CSV</button> <button class="light" onclick="csvCompliance()">Compliance matrix CSV</button></p><p><button class="light" onclick="csvTable('risks')">Risk CSV</button> <button class="light" onclick="csvTable('fmeas')">FMEA CSV</button> <button class="light" onclick="csvTable('capas')">CAPA CSV</button></p></div></div><div class="panel"><h3>Executive readiness summary</h3><p>${REQS.length} requirements · ${pct(REQS)}% compliant · ${gaps().length} open gaps · ${criticalOpen().length} critical open · ${state.risks.length} risks · ${state.fmeas.length} FMEA records · ${state.capas.length} CAPA records.</p><button class="primary" onclick="window.print()">Print current report</button></div><div class="panel"><h3>Activity log</h3><div class="table-wrap"><table><thead><tr><th>Time</th><th>Action</th><th>Reference</th></tr></thead><tbody>${state.log.slice(0,100).map(x=>`<tr><td>${esc(x.at)}</td><td>${esc(x.action)}</td><td>${esc(x.ref)}</td></tr>`).join('')}</tbody></table></div></div>`}
+function download(name,text,type='text/plain'){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+function csv(rows,name){if(!rows.length)return alert('No records to export.');let keys=[...new Set(rows.flatMap(Object.keys))],q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';download(name,[keys.map(q).join(','),...rows.map(r=>keys.map(k=>q(r[k])).join(','))].join('\n'),'text/csv')}
+function csvAssessments(){csv(REQS.map(r=>({...r,sources:sourceNames(r).join('|'),...A(r.id)})),fileStem()+'_Checklist_and_Gaps.csv')}
+function csvCompliance(){csv(complianceRows().map(({r,s})=>({requirementId:r.id,phase:r.phase,requirement:r.item,source:s.source,edition:s.edition,reference:s.reference,mapping:s.mapping,verification:s.verification,...A(r.id)})),fileStem()+'_Compliance_Matrix.csv')}
+function csvTable(k){csv(state[k],`${fileStem()}_${k}.csv`)}
+function saveState(alertUser=false){const saved=persist();renderAll();if(alertUser&&saved)alert('Project saved in this browser.');}
+function renderAll(){if(!activeId)return;document.querySelector('#activeProject').textContent=projectName();document.querySelector('#printProject').textContent=projectName()+' · '+state.meta.client;document.querySelector('#referenceList').textContent=sourceOptions().join(' · ')||'No standards selected';renderNav();renderSetup();renderDashboard();renderChecklist();renderGaps();renderCompliance();renderRisks();renderFMEA();renderCAPA();renderReports();showPageStatic(ui.page)}
+function showPageStatic(id){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('active',x.dataset.id===id))}
+function pdfForm(){
+ if(!state.standards.length){alert('Add the relevant standard in Project Setup first.');return;}
+ openForm('Extract PDF clauses',
+ options('standard','Standard',state.standards.map(s=>[s.id,s.name]))+
+ options('phase','Phase for imported clauses',Object.entries(PHASES))+
+ '<label class="field"><span>PDF file</span><input id="pdfSourceFile" type="file" accept=".pdf,application/pdf" required></label><p class="small">Extracts numbered clauses from PDFs with selectable text. An internet connection is required to load the PDF reader. Review the preview before adding clauses.</p>',
+ async v=>{
+  const form=document.querySelector('#setupForm'), submit=form.querySelector('[type=submit]');
+  const file=form.querySelector('#pdfSourceFile').files[0], projectId=activeId;
+  const standard=state.standards.find(x=>x.id===v.standard);
+  submit.disabled=true;submit.textContent='Reading PDF…';
+  try{
+   if(file.size>30*1024*1024)throw Error('Choose a PDF under 30 MB.');
+   const base='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/';
+   const pdfjs=await import(base+'pdf.min.mjs');
+   pdfjs.GlobalWorkerOptions.workerSrc=base+'pdf.worker.min.mjs';
+   const pdf=await pdfjs.getDocument({data:new Uint8Array(await file.arrayBuffer()),isEvalSupported:false}).promise;
+   const clauses=[];
+   try{
+    for(let p=1;p<=pdf.numPages;p++){
+     const page=await pdf.getPage(p),{items}=await page.getTextContent();
+     let lines=[], line='', lastY;
+     for(const item of items){
+      if(typeof item.str!=='string')continue;
+      const y=item.transform[5];
+      if(line&&Math.abs(y-lastY)>3){lines.push(line);line='';}
+      line+=(line?' ':'')+item.str;lastY=y;
+      if(item.hasEOL){lines.push(line);line='';}
+     }
+     if(line)lines.push(line);
+     let current;
+     for(const part of lines){
+      const text=part.trim(), match=text.match(/^((?:[A-Z]{2,}[. -]?)?\d+(?:\.\d+)+|[A-Z]{2,}[. -]\d{3,})[.)]?\s+(.+)/);
+      if(match){current={code:match[1],item:match[2],page:p};clauses.push(current);}
+      else if(current&&text)current.item+=' '+text;
+     }
+    }
+   }finally{await pdf.destroy();}
+   if(!clauses.length)throw Error('No numbered clauses detected. Use a searchable PDF or add the clauses manually.');
+   if(activeId!==projectId||!form.isConnected)return;
+   pdfPreview(clauses,standard,Number(v.phase),file.name);
+  }catch(err){form.querySelector('.form-error').textContent=err.message;}
+  finally{submit.disabled=false;submit.textContent='Preview clauses';}
+ });
+ document.querySelector('#setupForm [type=submit]').textContent='Preview clauses';
+}
+function pdfPreview(clauses,standard,phase,filename){
+ const unique=[...new Map(clauses.map(c=>[c.code,c])).values()].filter(c=>!REQS.some(r=>r.sources.some(s=>s.source===standard.name&&(s.clause||s.reference)===c.code)));
+ openForm('Review extracted clauses',
+ `<p>${unique.length} new numbered clauses. Select the clauses to import.</p><div class="pdf-review">${unique.map((c,i)=>`<label class="setup-row"><input type="checkbox" name="clause-${i}" checked><span><b>${esc(c.code)}</b> · page ${c.page}<br>${esc(c.item)}</span></label>`).join('')||'<p>No new clauses.</p>'}</div>`,v=>{
+  const selected=unique.filter((_,i)=>v['clause-'+i]);
+  if(!selected.length)throw Error('Select at least one clause.');
+  for(const c of selected){
+   REQS.push({id:uid('REQ'),phase,phaseName:PHASES[phase],section:standard.name,code:c.code,item:c.item,evidenceExpected:'',criteria:'',priority:'Medium',sources:[{source:standard.name,edition:standard.edition,reference:c.code,clause:c.code,page:c.page,document:filename,mapping:'Extracted from PDF, page '+c.page,verification:'Pending verification'}]});
+  }
+  log('PDF clauses imported',filename);closeModal();ui=freshUI();ui.page='checklist';saveState();
+ });
+}
+
+const DEFAULT_PHASES=['Governance and scope','Licensing and compliance','Facilities and safety','Quality management','Equipment and validation','Workforce and competency','Information and records','End-to-end validation','Go-live readiness'];
+const blankState=()=>({meta:{name:'',client:'',type:'Laboratory',location:'',assessor:'',version:'1.0',date:new Date().toISOString().slice(0,10)},standards:[],phases:{},requirements:[],assess:{},risks:[],fmeas:[],capas:[],log:[]});
+const freshUI=()=>({page:'dashboard',reqPage:1,gapPage:1,compPage:1,pageSize:40,reqQ:'',reqPhase:'',reqSource:'',reqStatus:'',reqPriority:'',compQ:'',compSource:''});
+const KEY='omnivara-workflow-portfolio-v2';
+let projects=[], activeId='', state=blankState(), REQS=[], PHASES={}, ui=freshUI();
+function persist(){
+  try {localStorage.setItem(KEY,JSON.stringify(projects));return true;}
+  catch {alert('Browser storage is unavailable or full. Export a JSON backup to keep your changes.');return false;}
+}
+function projectName(){return state.meta.name;}
+function fileStem(){return projectName().replace(/[<>:"/\\|?*]/g,'_').trim().slice(0,75)||'Azzam';}
+function sourceOptions(){return [...new Set([...state.standards.map(s=>s.name),...REQS.flatMap(sourceNames)])];}
+function selectProject(id){
+  const project=projects.find(p=>p.id===id);
+  if(!project)return;
+  activeId=id;state=project;REQS=state.requirements;PHASES=state.phases;ui=freshUI();
+  document.querySelector('#chooser').hidden=true;
+  document.querySelector('.shell').hidden=false;
+  document.querySelector('#projectActions').hidden=false;
+  renderAll();window.scrollTo(0,0);
+}
+function showProjects(){
+  activeId='';closeModal();
+  document.querySelector('.shell').hidden=true;
+  document.querySelector('#projectActions').hidden=true;
+  document.querySelector('#activeProject').textContent='Azzam | Health Systems Consulting';
+  document.querySelector('#chooser').hidden=false;
+  document.querySelector('#projectList').innerHTML=projects.length?projects.map(p=>`<article class="panel project-card"><small>${esc(p.meta.type)} · ${esc(p.meta.location||'Location unspecified')}</small><h2>${esc(p.meta.name)}</h2><p>${esc(p.meta.client||'')} · ${p.requirements.length} requirements</p><button class="primary" data-open="${esc(p.id)}">Open project →</button></article>`).join(''):'<div class="panel empty">No projects yet. Add a project or import a project backup.</div>';
+  window.scrollTo(0,0);
+}
+function openForm(title,html,onSubmit){
+  document.querySelector('#modalTitle').textContent=title;
+  document.querySelector('#modalBody').innerHTML=`<form id="setupForm" class="setup-form">${html}<p class="form-error" role="alert"></p><button class="primary" type="submit">Save</button></form>`;
+  const form=document.querySelector('#setupForm');
+  form.onsubmit=async e=>{
+    e.preventDefault();
+    try {await onSubmit(Object.fromEntries(new FormData(form)));}catch(err){form.querySelector('.form-error').textContent=err.message;}
+  };
+  document.querySelector('#modal').classList.add('open');form.querySelector('input,select,textarea')?.focus();
+}
+function field(name,label,value='',type='text',required=false){
+ return `<label class="field"><span>${esc(label)}</span><input name="${name}" type="${type}" value="${esc(value)}" maxlength="400" ${required?'required':''}></label>`;
+}
+function area(name,label,value=''){
+ return `<label class="field"><span>${esc(label)}</span><textarea name="${name}" rows="3" maxlength="12000">${esc(value)}</textarea></label>`;
+}
+function options(name,label,choices,selected){
+ return `<label class="field"><span>${esc(label)}</span><select name="${name}">${choices.map(([id,label])=>`<option value="${esc(id)}" ${String(id)===String(selected)?'selected':''}>${esc(label)}</option>`).join('')}</select></label>`;
+}
+function projectForm(edit=false){
+  const p=edit?state:blankState();
+  openForm(edit?'Edit project':'Add project',field('name','Project name',p.meta.name,'text',true)+field('client','Client / facility',p.meta.client)+options('type','Project type',['Laboratory','Clinic','Radiology','Other'].map(x=>[x,x]),p.meta.type)+field('location','Country / location',p.meta.location)+field('assessor','Project lead',p.meta.assessor)+field('date','Start date',p.meta.date,'date')+(!edit?area('standards','Standards / references · one per line (optional)'):''),
+  values=>{
+    if(!values.name.trim())throw Error('Enter a project name.');
+    const {standards,...meta}=values;
+    p.meta={...p.meta,...meta,name:meta.name.trim()};
+    if(!edit){
+      p.id=uid('PROJECT');
+      p.phases=Object.fromEntries(DEFAULT_PHASES.map((name,i)=>[i+1,name]));
+      p.standards=[...new Set(standards.split('\n').map(s=>s.trim()).filter(Boolean))].map(name=>({id:uid('STD'),name,edition:'',url:''}));
+      projects.push(p);
+    }
+    persist();closeModal();if(edit)renderAll();else selectProject(p.id);
+  });
+}
+function renderSetup(){
+  document.querySelector('#setup').innerHTML=hero('Project Setup','Manage this project’s phases, standards and requirements.')+
+  `<div class="setup-actions"><button class="light" onclick="projectForm(true)">Edit project details</button><button class="primary" onclick="standardForm()">Add standard</button><button class="light" onclick="phaseForm()">Add phase</button><button class="light" onclick="requirementForm()">Add requirement</button><button class="light" onclick="pdfForm()">Extract PDF clauses</button></div>
+  <div class="grid two"><section class="panel"><h2>Standards & references</h2>${state.standards.map((s,i)=>`<div class="setup-row"><span><b>${esc(s.name)}</b> ${esc(s.edition)}</span><button class="light" onclick="standardForm(${i})">Edit</button></div>`).join('')||'<p>No standards selected. Add the references applicable to this project.</p>'}</section>
+  <section class="panel"><h2>Phases</h2>${Object.entries(PHASES).map(([id,name])=>`<div class="setup-row"><span><b>${id}</b> · ${esc(name)}</span><button class="light" onclick="phaseForm(${id})">Edit</button></div>`).join('')}</section></div>`;
+}
+function standardForm(index){
+ const original=state.standards[index];
+ openForm(original?'Edit standard':'Add standard',field('name','Standard or authority',original?.name,'text',true)+field('edition','Edition / revision',original?.edition)+field('url','Reference URL',original?.url,'url'),v=>{
+  v.name=v.name.trim();
+  if(!v.name||state.standards.some(s=>s!==original&&s.name.toLowerCase()===v.name.toLowerCase()))throw Error('Enter a unique standard name.');
+  if(v.url&&!/^https?:\/\//i.test(v.url))throw Error('Use an HTTP or HTTPS reference URL.');
+  if(original){
+    for(const req of REQS)for(const source of req.sources)if(source.source===original.name){
+      if(original.edition!==v.edition||original.url!==v.url)source.verification='Pending verification';
+      source.source=v.name;source.edition=v.edition;
+    }
+    Object.assign(original,v);
+  }else state.standards.push({id:uid('STD'),...v});
+  ui.compSource='';ui.reqSource='';closeModal();saveState();
+ });
+}
+function phaseForm(id){
+ const number=id||Math.max(0,...Object.keys(PHASES).map(Number))+1;
+ openForm(id?'Edit phase':'Add phase',field('name','Phase name',PHASES[number],'text',true),v=>{
+  if(!v.name.trim())throw Error('Enter a phase name.');
+  PHASES[number]=v.name.trim();for(const r of phaseReqs(number))r.phaseName=PHASES[number];
+  closeModal();saveState();
+ });
+}
+function requirementForm(index){
+ const old=REQS[index], r=old||{}, s=r.sources?.[0]||{};
+ openForm(old?'Edit requirement':'Add requirement',
+ options('phase','Phase',Object.entries(PHASES),r.phase)+field('section','Section',r.section)+field('code','Clause / reference',s.reference||r.code)+area('item','Requirement',r.item)+area('evidenceExpected','Expected evidence',r.evidenceExpected)+area('criteria','Acceptance criteria',r.criteria)+options('priority','Priority',['Critical','High','Medium','Low'].map(x=>[x,x]),r.priority||'Medium')+
+ options('source','Primary standard',[['','Select later'],...sourceOptions().map(x=>[x,x])],s.source)+options('verification','Reference verification',[['Pending verification','Pending verification'],['Verified','Verified']],s.verification==='Verified'?'Verified':'Pending verification'),v=>{
+  if(!v.item.trim())throw Error('Enter the requirement.');
+  if(v.verification==='Verified'&&(!v.source||!v.code.trim()))throw Error('Select a standard and enter the clause reference before verifying.');
+  const {source,verification,...rest}=v;
+  const standard=state.standards.find(x=>x.name===source);
+  const primary=source?[{...(s.source===source&&s.reference===v.code?s:{}),source,edition:standard?.edition||s.edition||'',reference:v.code,verification,mapping:'Project requirement'}]:[];
+  const updated={...r,...rest,id:r.id||uid('REQ'),phase:Number(v.phase),phaseName:PHASES[v.phase],sources:[...primary,...(r.sources?.slice(1)||[])]};
+  if(old)REQS[index]=updated;else REQS.push(updated);
+  log(old?'Requirement updated':'Requirement added',updated.id);closeModal();saveState();
+ });
+}
+function exportJSON(){
+ const payload={schema:'omnivara-pipeline-v2',exported:new Date().toISOString(),project:state};
+ download(fileStem()+'_Workflow_Pipeline.json',JSON.stringify(payload,null,2),'application/json');
+}
+const object=x=>x&&typeof x==='object'&&!Array.isArray(x);
+const safeId=x=>typeof x==='string'&&/^[\w.:-]+$/.test(x);
+function readProject(payload){
+ const p=payload.project;
+ if(payload.schema!=='omnivara-pipeline-v2'||!object(p)||!object(p.meta)||typeof p.meta.name!=='string'||!p.meta.name.trim()||!object(p.phases)||!object(p.assess)||!safeId(p.id))throw Error('Select a Workflow Pipeline v2 project export.');
+ for(const key of ['standards','requirements','risks','fmeas','capas','log'])if(!Array.isArray(p[key])||!p[key].every(object))throw Error('Invalid '+key);
+ if(!Object.entries(p.phases).every(([key,name])=>/^[1-9]\d*$/.test(key)&&Number.isSafeInteger(Number(key))&&typeof name==='string'))throw Error('Invalid phases.');
+ if(!p.requirements.every(r=>safeId(r.id)&&typeof r.item==='string'&&typeof r.section==='string'&&typeof r.criteria==='string'&&Object.hasOwn(p.phases,r.phase)&&Array.isArray(r.sources)&&r.sources.every(s=>object(s)&&typeof s.source==='string')))throw Error('Invalid requirements or source mappings.');
+ if(new Set(p.requirements.map(r=>r.id)).size!==p.requirements.length)throw Error('Duplicate requirement IDs.');
+ if(!p.standards.every(s=>typeof s.name==='string')||!['risks','fmeas','capas'].every(k=>p[k].every(r=>safeId(r.id)&&(!r.reqId||safeId(r.reqId)))))throw Error('Invalid standards or register entries.');
+ if(!Object.values(p.assess).every(object))throw Error('Invalid assessments.');
+ return p;
+}
+document.querySelector('#importFile').onchange=async e=>{
+ const file=e.target.files[0];e.target.value='';if(!file)return;
+ try{
+  const p=readProject(JSON.parse(await file.text()));
+  if(projects.some(x=>x.id===p.id)){p.id=uid('PROJECT');p.meta.name+=' (imported copy)';}
+  projects.push(p);persist();selectProject(p.id);
+ }catch(err){alert('Import failed: '+err.message);}
+};
+document.querySelector('#projectList').onclick=e=>{
+ const id=e.target.closest('[data-open]')?.dataset.open;if(id)selectProject(id);
+};
+try{const raw=JSON.parse(localStorage.getItem(KEY)||'[]');if(Array.isArray(raw))projects=raw;}catch{}
+showProjects();
+
+</script><a href="staff.html" id="az-back" style="position:fixed;z-index:99999;bottom:16px;left:16px;font:700 14px Cairo,Arial,sans-serif;background:#8f2029;color:#fff;padding:10px 16px;border-radius:99px;box-shadow:0 6px 18px rgba(0,0,0,.25);text-decoration:none">← Staff Portal / بوابة الموظفين</a><style>@media print{#az-back{display:none!important}}</style></body></html>
